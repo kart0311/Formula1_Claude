@@ -29,6 +29,7 @@ h1,h2,h3{font-family:var(--disp);color:var(--t1);margin:0;line-height:1.08;lette
 [hidden]{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>(()=>{let q=0;const over=g=>[...g.querySelectorAll('.st>b')].some(b=>b.scrollWidth>b.clientWidth+.5);const fit=()=>{q=0;for(const g of document.querySelectorAll('.stats')){g.style.removeProperty('--stf');if(!over(g))continue;let r=1;for(const b of g.querySelectorAll('.st>b'))if(b.scrollWidth>b.clientWidth)r=Math.min(r,b.clientWidth/b.scrollWidth);let f=Math.min(23,Math.floor(24*r));do g.style.setProperty('--stf',f+'px');while(over(g)&&--f>=14)}};const go=()=>{if(!q)q=requestAnimationFrame(fit)};new MutationObserver(go).observe(document,{childList:true,subtree:true});addEventListener('resize',go);document.fonts&&document.fonts.ready.then(go)})()</script>
 </head>
 <body>
 <style>
@@ -113,8 +114,11 @@ main{max-width:680px;margin:0 auto;padding:0 0 calc(96px + var(--bot))}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.st{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
-.st b{display:block;font:800 24px/1.05 var(--disp);color:var(--t1);font-variant-numeric:tabular-nums}
+@media(max-width:520px){.stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card.cp>.kv{margin:0 -16px;border-radius:0;border-block:1px solid var(--sep)!important}
+.card.cp>.kv div{padding:12px 16px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.st b{display:block;font:800 var(--stf,24px)/1.05 var(--disp);color:var(--t1);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
 .st span{font-size:12px;color:var(--t4)}
 .st small{display:block;font-size:12px;color:var(--t3);margin-top:2px;line-height:1.35}
 .rows{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden}
@@ -934,7 +938,7 @@ function champCard(l, n, pts, sub, c, href, art) { return `<a class="cc" href="$
 route(/^races(?:-(\d{4}))?$/, (v, ys) => {
   const y = +(ys || ui.raceYear || db.S[db.S.length - 1].y); ui.raceYear = y;
   const s = db.season.get(y);
-  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Grands Prix</h1><p class="sup" style="margin:8px 0 14px">${db.R.length} championship races. Pick a season or search all of them.</p>
+  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Grands Prix</h1><p class="sup" style="margin:8px 0 16px">${db.R.length} championship races. Pick a season or search all of them.</p>
    <input class="inp" id="rq" placeholder="Search races, circuits, countries" aria-label="Search all races" autocomplete="off">
    <div class="yrs" style="margin-top:12px" id="ry">${db.S.slice().reverse().map(z => `<a href="#races-${z.y}" ${z.y === y ? 'aria-current="true" style="background:var(--t1);color:#080A0E"' : ''}>${z.y}</a>`).join('')}</div></div>
    <section class="pad sec" id="rl"></section>
@@ -974,7 +978,7 @@ route(/^race-(\d+)$/, (v, ids) => {
     ${geoNote ? `<div class="sup" style="font-size:12px;margin-top:6px">${geoNote}</div>` : ''}
     ${w ? `<a href="#driver-${db.D[w.di].id}" class="card2" style="display:flex;align-items:center;gap:12px;padding:14px;margin-top:14px;border-radius:16px"><span class="big" style="color:var(--gold);font-size:26px">P1</span><span class="rm"><b style="font:800 19px/1.15 var(--disp);color:var(--t1)">${dn(w.di)}</b><span class="sup">${cn(w.ci)} · ${esc(w.tg || '')} · from ${typeof w.grid === 'number' ? ord(w.grid) : 'pit lane'}</span></span><span class="carw" style="width:84px;flex:none">${carArt(wc, r.y)}</span></a>` : ''}
    </div></section>
-  <section class="pad sec" style="margin-top:16px">
+  <section class="pad sec" style="margin-top:18px">
    <div class="stats">${stat(p ? esc(db.D[p.di].ab || db.D[p.di].ln) : '—', 'Pole', p ? esc(db.D[p.di].ln) : '')}${stat(f ? esc(db.D[f.di].ab || db.D[f.di].ln) : '—', 'Fastest lap', f ? esc(db.D[f.di].ln) : 'none recorded')}${stat(cls.length + '<small style="display:inline;font-size:14px">/' + starters.length + '</small>', 'Classified', ret.length + ' retirements')}</div>
    <div class="card cp" style="margin-top:8px" id="sum"><div class="lbl" style="margin-bottom:6px">Race summary · generated from the classification</div><p style="margin:0;color:var(--t2)">${raceSummary(r)}</p></div>
    ${notes.map(n => `<div class="note" style="margin-top:8px"><b>Archive note.</b> ${esc(n.text)}${n.timeline ? `<ol class="tl">${n.timeline.map(s => `<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ol>` : ''} <span class="muted">Source: ${esc(n.src)}</span></div>`).join('')}
@@ -1110,7 +1114,7 @@ function dataView(r, D) {
 // DRIVERS
 route(/^drivers$/, v => {
   const sortBy = ui.dsort || 'wins', era = ui.dera || 'all';
-  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Drivers</h1><p class="sup" style="margin:8px 0 14px">${db.part.filter(Boolean).length} drivers took part in at least one Grand Prix from 2000 to 2026, including one-race entrants.</p>
+  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Drivers</h1><p class="sup" style="margin:8px 0 16px">${db.part.filter(Boolean).length} drivers took part in at least one Grand Prix from 2000 to 2026, including one-race entrants.</p>
    <input class="inp" id="dq" placeholder="Search drivers or nationality" aria-label="Search drivers" autocomplete="off" value="${esc(ui.dq || '')}">
    <div class="seg" style="margin-top:10px" id="de">${[['all', 'All years'], ...ERAS.map(e => [e[0], e[1]])].map(e => `<button data-e="${e[0]}" aria-selected="${era === e[0]}">${e[1]}</button>`).join('')}</div>
    <div class="seg" style="margin-top:6px" id="ds">${[['wins', 'Wins'], ['starts', 'Starts'], ['titles', 'Titles'], ['points', 'Points'], ['name', 'Name']].map(e => `<button data-s="${e[0]}" aria-selected="${sortBy === e[0]}">${e[1]}</button>`).join('')}</div></div>
@@ -1299,7 +1303,7 @@ route(/^circuit-([a-z0-9-]+)$/, (v, id) => {
 route(/^compare$/, v => {
   const st = ui.cmp || (ui.cmp = { a: db.dIx.get('lewis-hamilton'), b: db.dIx.get('max-verstappen'), scope: 'career', y: null });
   if (st.b == null) st.b = st.a === db.dIx.get('max-verstappen') ? db.dIx.get('lewis-hamilton') : db.dIx.get('max-verstappen');
-  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:30px">Head-to-head</h1><p class="sup" style="margin:8px 0 16px">Career numbers are each driver’s own. Direct duels count only races both entered.</p>
+  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Head-to-head</h1><p class="sup" style="margin:8px 0 16px">Career numbers are each driver’s own. Direct duels count only races both entered.</p>
    <div class="vs"><button class="pick" id="pa"></button><span class="vsx">VS</span><button class="pick" id="pb"></button></div>
    <div class="seg" style="margin-top:12px" id="sc">${[['career', 'Entire careers'], ['shared', 'Shared seasons'], ['season', 'One season'], ['circuit', 'One circuit'], ['cons', 'One constructor']].map(x => `<button data-s="${x[0]}" aria-selected="${st.scope === x[0]}">${x[1]}</button>`).join('')}</div>
    <div id="sx" style="margin-top:8px"></div></div>
@@ -1366,7 +1370,7 @@ route(/^compare-teams$/, v => {
     lineChart(host, data.map((d, j) => ({ n: db.C[d.ci].n, c: PAL[j], p: d.positions })), db.S.map(s => "'" + String(s.y).slice(2)), { label: 'Championship position by season, first at the top', h: 200, inv: mx + 1 });
     v.querySelector('#chips').innerHTML = L.map((ci, j) => `<button class="chip" style="height:44px;padding:0 12px" data-rm="${j}" aria-label="Remove ${cn(ci)}"><i style="background:${PAL[j]}"></i>${cn(ci)} ✕</button>`).join('') + (L.length < 4 ? `<button class="chip" style="height:44px;padding:0 14px;border-style:dashed" id="add">+ Add</button>` : '');
   };
-  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:30px">Compare constructors</h1><p class="sup" style="margin:8px 0 14px">Choose two to four teams. In the position chart, first place is at the top.</p><div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div></div><section class="pad sec" id="out"></section>${foot()}`;
+  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Compare constructors</h1><p class="sup" style="margin:8px 0 16px">Choose two to four teams. In the position chart, first place is at the top.</p><div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div></div><section class="pad sec" id="out"></section>${foot()}`;
   v.querySelector('#chips').onclick = e => { const r = e.target.closest('[data-rm]'); if (r && st.list.length > 2) { st.list.splice(+r.dataset.rm, 1); draw() } if (e.target.closest('#add')) pickList('Add constructor', consItems().filter(x => !st.list.includes(x.v)), ci => { st.list.push(ci); draw() }) };
   draw();
   return 'Compare constructors';
@@ -1379,7 +1383,7 @@ route(/^explorer$/, v => {
   const STATUS = [['FIN', 'Finished'], ['CLR', 'Classified, retired'], ['DNF', 'DNF'], ['NC', 'Not classified'], ['DNS', 'DNS'], ['DSQ', 'DSQ'], ['DNQ', 'DNQ'], ['DNP', 'DNP'], ['EX', 'Excluded']];
   const presets = [['Wins from outside the top 10', { y0: 2000, y1: 2026, g0: 11, f0: 1, f1: 1, by: 'driver', type: 'gp' }], ['Pole-sitters by season', { q0: 1, q1: 1, by: 'season', type: 'gp' }], ['Retirements by constructor, 2022–26', { y0: 2022, y1: 2026, st: ['DNF', 'CLR'], by: 'constructor', type: 'gp' }], ['Champions’ results by circuit', { c0: 1, c1: 1, by: 'circuit', type: 'gp' }], ['Sprint winners', { f0: 1, f1: 1, by: 'driver', type: 'sprint' }]];
   const num = x => x === '' || x == null ? null : +x;
-  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:30px">Statistics explorer</h1><p class="sup" style="margin:8px 0 12px">Filter every result row, then group and rank. Missing values are excluded, never counted as zero.</p>
+  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Statistics explorer</h1><p class="sup" style="margin:8px 0 16px">Filter every result row, then group and rank. Missing values are excluded, never counted as zero.</p>
    <div class="seg" id="pr">${presets.map((p, j) => `<button data-p="${j}">${p[0]}</button>`).join('')}</div>
    <div class="card cp" style="margin-top:10px"><div class="fgrid">
     <label>From<select class="inp" id="y0">${db.S.map(s => `<option ${s.y === (st.y0 || 2000) ? 'selected' : ''}>${s.y}</option>`).join('')}</select></label>
@@ -1499,7 +1503,7 @@ route(/^methodology$/, v => {
   ];
   const PTS = [['2000–2002', '10-6-4-3-2-1', 'None'], ['2003–2009', '10-8-6-5-4-3-2-1', 'None'], ['2010–2018', '25-18-15-12-10-8-6-4-2-1', 'None'], ['2019–2020', '25-18-15-12-10-8-6-4-2-1', '+1 fastest lap (top 10)'], ['2021', '25-18-15-12-10-8-6-4-2-1', 'FL point; sprint 3-2-1'], ['2022–2024', '25-18-15-12-10-8-6-4-2-1', 'FL point; sprint top 8'], ['2025–2026', '25-18-15-12-10-8-6-4-2-1', 'Sprint top 8; no FL point']];
   const qf = new Map(); db.R.forEach(r => { const k = r.qf; if (!qf.has(k)) qf.set(k, []); qf.get(k).push(r.y) });
-  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:30px">Methodology</h1><p class="sup" style="margin:8px 0 0">How every number on this site is defined. Historical rules are never applied retrospectively.</p></div>
+  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Methodology</h1><p class="sup" style="margin:8px 0 0">How every number on this site is defined. Historical rules are never applied retrospectively.</p></div>
   <section class="pad sec">${sh('Definitions')}<div class="rows">${D.map(x => `<div class="row" style="align-items:flex-start;flex-direction:column;gap:2px"><b style="color:var(--t1)">${x[0]}</b><span class="sup" style="color:var(--t2)">${x[1]}</span></div>`).join('')}</div></section>
   <section class="pad sec">${sh('Points systems', 'Checked automatically against every recorded result')}<div class="scroll card"><table><thead><tr><th>Seasons</th><th>Grand Prix</th><th>Extras</th></tr></thead><tbody>${PTS.map(p => `<tr><td style="color:var(--t1)">${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('')}</tbody></table></div>
    <div class="note" style="margin-top:8px">Exceptions found in the data and matched to the rules: half points at the 2009 Malaysian and 2021 Belgian GPs, and double points at the 2014 Abu Dhabi GP. Every one of the 11,068 race results and 612 sprint results matches its season’s points table.</div></section>
@@ -1511,7 +1515,7 @@ route(/^methodology$/, v => {
 route(/^audit$/, v => {
   const A = db.audit; const t0 = performance.now(); const live = audit(db); const hx = db.ref ? xref(db, db.ref) : []; const ms = Math.round(performance.now() - t0);
   const xs = A.xsummary || {};
-  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:30px">Data audit</h1><p class="sup" style="margin:8px 0 0">Built ${esc(A.meta.built)} from F1DB commit ${esc(A.meta.f1db_commit.slice(0, 10))} (${esc(A.meta.f1db_date.slice(0, 10))}).</p></div>
+  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Data audit</h1><p class="sup" style="margin:8px 0 0">Built ${esc(A.meta.built)} from F1DB commit ${esc(A.meta.f1db_commit.slice(0, 10))} (${esc(A.meta.f1db_date.slice(0, 10))}).</p></div>
   <section class="pad sec">${sh('Live checks', `Internal consistency and historical correctness, run in your browser just now · ${ms} ms`)}<div class="rows">${live.map(c => `<div class="row" style="align-items:flex-start"><span class="tag ${c.fails.length ? 'e' : 'ok'}" style="margin-top:2px">${c.fails.length ? 'Fail' : 'Pass'}</span><span class="rm"><b style="white-space:normal">${esc(c.name)}</b><span style="white-space:normal">${c.total - c.fails.length}/${c.total} pass${c.explained && c.explained.length ? ` · ${c.explained.length} documented exceptions: ${c.explained.map(esc).join(', ')}` : ''}${c.fails.length ? ' · ' + c.fails.slice(0, 5).map(esc).join(', ') : ''}</span></span></div>`).join('')}</div></section>
   <section class="pad sec">${sh('Historical correctness', db.ref ? `${hx.filter(x => x.ok).length} of ${hx.length} checks pass against sources independent of F1DB` : 'Reference file not loaded')}<div class="note" style="margin-bottom:8px">These checks do not test the data against itself. They compare it with values taken from other sources: Wikipedia’s champions lists, Jolpica race results and standings, FIA and team decisions as reported by formula1.com, Autosport and others, and the published points tables. Each row links its source.</div><div class="rows">${hx.map(c => `<div class="row" style="align-items:flex-start"><span class="tag ${c.ok ? 'ok' : 'e'}" style="margin-top:2px">${c.ok ? 'Pass' : 'Fail'}</span><span class="rm"><b style="white-space:normal">${esc(c.label)}</b><span style="white-space:normal">Reference: ${esc(c.want)}</span><span style="white-space:normal">Archive: ${esc(c.got)}</span>${c.note ? `<span style="white-space:normal">${esc(c.note)}</span>` : ''}${c.bad && c.bad.length ? `<span style="white-space:normal">${c.bad.slice(0, 5).map(esc).join('; ')}</span>` : ''}<a class="srcl" href="${esc(c.src)}">${esc(c.src)}</a></span></div>`).join('')}</div></section>
   <section class="pad sec">${sh('Build-time validation', 'Python pipeline over the source files')}<div class="rows">${A.summary.map(s => `<div class="row"><span class="tag ${s.failed ? 'w' : 'ok'}">${s.failed ? s.failed + ' flagged' : 'Pass'}</span><span class="rm"><b style="white-space:normal;font-weight:500">${esc(s.check)}</b></span><span class="rv"><span>${s.passed + s.failed}</span></span></div>`).join('')}</div></section>
@@ -1526,7 +1530,7 @@ route(/^audit$/, v => {
 
 route(/^sources$/, v => {
   const A = db.audit;
-  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:30px">Sources and licences</h1><p class="sup" style="margin:8px 0 0">Source hierarchy: official classifications as compiled by F1DB, cross-checked against Jolpica and official press releases for 2026 decisions.</p></div>
+  v.innerHTML = `<div class="pad" style="padding-top:18px"><h1 style="font-size:32px">Sources and licences</h1><p class="sup" style="margin:8px 0 0">Source hierarchy: official classifications as compiled by F1DB, cross-checked against Jolpica and official press releases for 2026 decisions.</p></div>
   <section class="pad sec"><div class="rows">${A.sources.map(s => `<div class="row" style="flex-direction:column;align-items:flex-start;gap:4px"><b style="color:var(--t1)">${esc(s.name)}</b><span class="sup">${esc(s.role)}</span><span class="sup">Licence: ${esc(s.licence)} · Version: ${esc(s.version)}</span><a class="srcl" href="${esc(s.url)}">${esc(s.url)}</a></div>`).join('')}</div></section>
   ${db.ref ? `<section class="pad sec">${sh('Independent reference sources', 'Used only to check the data, never to fill it')}<div class="rows">${[...new Set(db.ref.checks.map(c => c.src))].map(u => `<a class="row" href="${esc(u)}" style="min-height:48px"><span class="rm"><span style="white-space:normal;overflow-wrap:anywhere;color:var(--t2)">${esc(u)}</span></span></a>`).join('')}</div></section>` : ''}
   <section class="pad sec"><div class="note">F1DB data is used under Creative Commons Attribution 4.0. This archive reshapes and validates it without changing any official result. Where two source files disagree, both values are kept and the conflict is logged in the <a href="#audit" style="text-decoration:underline">data audit</a>.</div></section>${foot()}`;
