@@ -382,13 +382,11 @@ a.chipa{display:inline-flex;align-items:center;min-height:44px}
 .trkw svg{width:100%!important;height:100%!important;color:inherit}
 
 /* ---------- Selectors: quiet luxury ---------- */
-.yrs{gap:0;align-items:flex-end;padding:4px 20px 0;margin:0 -20px;scroll-snap-type:x proximity;scroll-padding-inline:20px;background:linear-gradient(var(--hair),var(--hair)) 0 100%/100% 1px no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 56px),transparent)}
-.yrs a{width:auto;min-width:66px;height:auto;padding:10px 8px 18px;border:0;border-radius:0;flex-direction:column;justify-content:flex-end;gap:0;position:relative;font:400 19px/1 var(--serif);letter-spacing:.01em;color:var(--t3);background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,.14)) 0 100%/1px 5px no-repeat;transition:color .25s}
-.yrs a::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:9px;background:rgba(255,255,255,.3);transition:height .25s,background .25s}
-.yrs a i{order:0;position:absolute;left:calc(50% + 5px);bottom:3px;width:4px;height:4px;margin:0;border-radius:50%}
-.yrs a:active{color:var(--t1)}
-.yrs a[aria-current=true]{color:var(--champ);font-size:27px;font-style:italic}
-.yrs a[aria-current=true]::after{height:16px;background:var(--champ)}
+.yrs{gap:8px;padding:4px 20px 2px;margin:0 -20px;scroll-snap-type:x proximity;scroll-padding-inline:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 40px),transparent)}
+.yrs a{width:auto;height:44px;padding:0 16px;border-radius:999px;flex-direction:row;gap:9px;background:rgba(255,255,255,.025);border:1px solid var(--hair);font:400 17px/1 var(--serif);color:var(--t1);transition:background .2s,border-color .2s,color .2s}
+.yrs a:active{background:rgba(255,255,255,.07)}
+.yrs a i{order:-1;width:6px;height:6px;margin:0;border-radius:50%}
+.yrs a[aria-current=true]{color:var(--champ);border-color:var(--champ);background:rgba(203,176,137,.10)}
 .tabs{padding:0 20px;border-bottom:1px solid var(--hair)}
 .tabs .seg{gap:26px;padding:0;scroll-padding-inline:20px}
 .tabs .seg button,.tabs .seg a{height:48px;padding:0;border:0;border-radius:0;background:none;position:relative;font:600 10.5px/1 var(--body);letter-spacing:.17em;text-transform:uppercase;color:var(--t4);transition:color .25s}
