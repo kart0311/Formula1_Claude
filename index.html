@@ -27,6 +27,13 @@ h1,h2,h3{font-family:var(--disp);color:var(--t1);margin:0;line-height:1.08;lette
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
 [hidden]{display:none!important}
+button.st{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background-color .12s,border-color .12s}
+button.st span{white-space:nowrap}
+button.st:active{transform:scale(.97);background:var(--card2)}
+button.st:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+@media(hover:hover){button.st:hover{border-color:#3a4555}}
+.st .go{display:inline-block;width:12px;height:12px;margin-left:2px;vertical-align:-1.5px;color:var(--t4)}
+.sheet .lsub{margin:0 4px 12px;font-size:13px;line-height:1.45;color:var(--t3)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>(()=>{let q=0;const over=g=>[...g.querySelectorAll('.st>b')].some(b=>b.scrollWidth>b.clientWidth+.5);const fit=()=>{q=0;for(const g of document.querySelectorAll('.stats')){g.style.removeProperty('--stf');if(!over(g))continue;let r=1;for(const b of g.querySelectorAll('.st>b'))if(b.scrollWidth>b.clientWidth)r=Math.min(r,b.clientWidth/b.scrollWidth);let f=Math.min(23,Math.floor(24*r));do g.style.setProperty('--stf',f+'px');while(over(g)&&--f>=14)}};const go=()=>{if(!q)q=requestAnimationFrame(fit)};new MutationObserver(go).observe(document,{childList:true,subtree:true});addEventListener('resize',go);document.fonts&&document.fonts.ready.then(go)})()</script>
@@ -581,6 +588,17 @@ function xref(db, ref) { // historical-correctness checks against an independent
   out.unshift({ kind: 'regs', label: 'Points scored match each season’s published points tables', want: 'GP 10-6-4-3-2-1 (2000–02), 10-8-6-5-4-3-2-1 (2003–09), 25-18-…-1 (2010–); +1 fastest lap for a top-10 finisher (2019–24); sprint 3-2-1 (2021), 8-7-…-1 (2022–); half and double points races', got: `${n} results recomputed · ${bad.length} differ`, ok: bad.length === 0, src: fl.src, bad });
   return out;
 }
+// The races behind each figure on a driver profile. Each test counts exactly what agg() counts for that figure.
+const DRIVER_LISTS = {
+  wins: o => started(o) && o.pos === 1,
+  podiums: o => started(o) && o.pos != null && o.pos <= 3,
+  poles: o => o.q === 1,
+  fl: o => started(o) && o.fl === 1,
+  quali: o => o.q != null && !o.sprint,
+  grid: o => started(o) && typeof o.grid === 'number',
+  finish: o => started(o) && o.pos != null,
+  dnf: o => retired(o),
+};
 /*END LOGIC*/
 </script>
 
@@ -617,6 +635,14 @@ const dlink = di => db.part[di] ? `<a href="#driver-${db.D[di].id}">${dn(di)}</a
 const tchip = (ci, y) => `<span class="chip"><i style="background:${tcol(db, ci, y)}"></i>${cn(ci)}</span>`;
 function sh(title, sub, link) { return `<div class="sh"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${link || ''}</div>` }
 function stat(v, l, s) { return `<div class="st"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ''}</div>` }
+// A stat tile that opens the list of races behind its figure.
+function statT(v, l, s, k) { return `<button type="button" class="st tap" data-list="${k}" aria-haspopup="dialog" aria-label="${esc(l)}: ${esc(String(v))}. Show the races"><b>${v}</b><span>${l}<svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${s ? `<small>${s}</small>` : ''}</button>` }
+// One race on a driver's record: result, team colour, race, details, and a figure on the right (points unless given).
+function raceRowHTML(o, rv) {
+  const r = db.R[o.ri], st = statusOf(o, db.reasons);
+  const right = rv || { b: o.pts ? fp(o.pts) : '', s: o.pts ? 'pts' : '' };
+  return `<a class="row" href="#race-${r.id}"><span class="rk ${o.pos === 1 ? 'g1' : o.pos === 2 ? 'g2' : o.pos === 3 ? 'g3' : ''}" style="font-size:${String(o.pos ?? o.pt).length > 2 ? 12 : 16}px">${esc(o.pos ?? o.pt)}</span><span class="sw" style="background:${tcol(db, o.ci, r.y)}"></span><span class="rm"><b>${r.y} ${esc(db.G[r.gp].short || db.G[r.gp].n)}${o.fl === 1 ? '<span class="fl"></span>' : ''}</b><span>${cn(o.ci)} · Q ${o.q ?? '—'} · grid ${o.grid ?? '—'} · ${o.laps ?? 0} laps${st.k !== 'FIN' ? ' · ' + esc(st.k === 'CLR' ? 'classified, retired' : st.l) : ''}</span></span><span class="rv"><b style="font-size:15px">${right.b}</b><span>${right.s}</span></span></a>`;
+}
 function hbars(items, max) { max = max || Math.max(1, ...items.map(i => i.v)); return items.map(i => `<${i.href ? `a href="${i.href}"` : 'div'} class="hbar"><span>${i.l}</span><div class="tr"><i style="width:${Math.max(2, i.v / max * 100)}%;background:${i.c || 'var(--red)'}"></i></div><b>${i.t != null ? i.t : fp(i.v)}</b></${i.href ? 'a' : 'div'}>`).join('') }
 function trackSVG(k, opts = {}) {
   if (!k || !k.path) return opts.fallback === false ? '' : `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="${opts.stroke || '#303A47'}" stroke-width="3" stroke-dasharray="4 6"/></svg>`;
@@ -1188,9 +1214,9 @@ route(/^driver-([a-z0-9-]+)$/, (v, id) => {
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:8px">${titles.length ? `<span class="tag g">${titles.length}× World Champion · ${titles.join(', ')}</span>` : ''}${consAll.map(ci => `<a class="chipa" href="#constructor-${db.C[ci].id}">${tchip(ci, db.R[rows.filter(o => o.ci === ci).pop().ri].y)}</a>`).join('')}</div><div class="sup" style="font-size:12px;margin-top:10px">Illustration: a generic helmet in team colours, not the driver’s own helmet design.</div>
    </div></section>
   <section class="pad sec" style="margin-top:18px">
-   ${sh('In the archive, 2000–2026', `${a.e} entries · ${a.s} starts`)}
-   <div class="stats">${stat(a.w, 'Wins', pc(a.winRate) + ' of starts')}${stat(a.p, 'Podiums')}${stat(a.pl, 'Poles')}${stat(a.fl, 'Fastest laps')}${stat(fp(champPts), 'Champ. points', sa.pts ? fp(sa.pts) + ' from sprints' : '')}${stat(titles.length, 'Titles', bestPos < 99 ? 'Best ' + ord(bestPos) : '')}</div>
-   <div class="stats four" style="margin-top:8px">${stat(f2(a.avgQ), 'Avg quali')}${stat(f2(a.avgG), 'Avg grid')}${stat(f2(a.avgF), 'Avg finish')}${stat(pc(a.dnfRate), 'DNF rate')}</div>
+   ${sh('In the archive, 2000–2026', `${a.e} entries · ${a.s} starts · tap a figure to see its races`)}
+   <div class="stats">${statT(a.w, 'Wins', pc(a.winRate) + ' of starts', 'wins')}${statT(a.p, 'Podiums', '', 'podiums')}${statT(a.pl, 'Poles', '', 'poles')}${statT(a.fl, 'Fastest laps', '', 'fl')}${statT(fp(champPts), 'Points', sa.pts ? fp(sa.pts) + ' from sprints' : '', 'points')}${statT(titles.length, 'Titles', bestPos < 99 ? 'Best ' + ord(bestPos) : '', 'titles')}</div>
+   <div class="stats four" style="margin-top:8px">${statT(f2(a.avgQ), 'Avg quali', '', 'quali')}${statT(f2(a.avgG), 'Avg grid', '', 'grid')}${statT(f2(a.avgF), 'Avg finish', '', 'finish')}${statT(pc(a.dnfRate), 'DNF rate', '', 'dnf')}</div>
    <div class="card cp" style="margin-top:8px"><div class="lbl" style="margin-bottom:8px">Full career, including any races before 2000 (F1DB, 1950–2026)</div><div class="kv" style="border:0;grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>Entries</span><b>${at.e}</b></div><div><span>Starts</span><b>${at.s}</b></div><div><span>Wins</span><b>${at.w}</b></div><div><span>Podiums</span><b>${at.p}</b></div><div><span>Poles</span><b>${at.pl}</b></div><div><span>Fastest laps</span><b>${at.fl}</b></div><div><span>Champ. points</span><b>${fp(at.pts)}</b></div><div><span>Titles</span><b>${at.ch}</b></div><div><span>Sprint wins</span><b>${at.sw}</b></div></div>
    <div class="sup" style="margin-top:8px">Entries include DNQ, DNS and other non-starts; starts exclude them. Points are championship totals, excluding seasons where the driver was disqualified from the championship. <a href="#methodology" style="text-decoration:underline">Method</a></div></div>
    <div style="display:flex;gap:8px;margin-top:10px"><a class="btn s p" style="flex:1" href="#compare" data-cmp="${di}">Head-to-head</a><a class="btn s" style="flex:1" href="#explorer" data-exp="${di}">Open in explorer</a></div>
@@ -1214,11 +1240,48 @@ route(/^driver-([a-z0-9-]+)$/, (v, id) => {
     const list = rows.filter(o => fy === 'all' || db.R[o.ri].y === +fy).slice().reverse();
     const shown = list.slice(0, page * 30);
     rh.innerHTML = `${sh('Race history', `${list.length} entries`)}<select class="inp" id="hy" aria-label="Filter by season" style="margin-bottom:10px"><option value="all">All seasons</option>${years.slice().reverse().map(y => `<option value="${y}" ${String(y) === String(fy) ? 'selected' : ''}>${y}</option>`).join('')}</select>
-    <div class="rows">${shown.map(o => { const r = db.R[o.ri], st = statusOf(o, db.reasons); return `<a class="row" href="#race-${r.id}"><span class="rk ${o.pos === 1 ? 'g1' : o.pos === 2 ? 'g2' : o.pos === 3 ? 'g3' : ''}" style="font-size:${String(o.pos ?? o.pt).length > 2 ? 12 : 16}px">${esc(o.pos ?? o.pt)}</span><span class="sw" style="background:${tcol(db, o.ci, r.y)}"></span><span class="rm"><b>${r.y} ${esc(db.G[r.gp].short || db.G[r.gp].n)}${o.fl === 1 ? '<span class="fl"></span>' : ''}</b><span>${cn(o.ci)} · Q ${o.q ?? '—'} · grid ${o.grid ?? '—'} · ${o.laps ?? 0} laps${st.k !== 'FIN' ? ' · ' + esc(st.k === 'CLR' ? 'classified, retired' : st.l) : ''}</span></span><span class="rv"><b style="font-size:15px">${o.pts ? fp(o.pts) : ''}</b><span>${o.pts ? 'pts' : ''}</span></span></a>` }).join('')}${shown.length < list.length ? `<button class="more" id="hm">Show more (${list.length - shown.length} left)</button>` : ''}</div>`;
+    <div class="rows">${shown.map(o => raceRowHTML(o)).join('')}${shown.length < list.length ? `<button class="more" id="hm">Show more (${list.length - shown.length} left)</button>` : ''}</div>`;
     rh.querySelector('#hy').onchange = e => { fy = e.target.value; page = 1; drawH() };
     const m = rh.querySelector('#hm'); if (m) m.onclick = () => { page++; drawH() };
   };
   drawH();
+  // Tap a figure under "In the archive" to list the races (or seasons) behind it, latest first.
+  const latest = L => L.slice().sort((x, y) => { const rx = db.R[x.ri], ry = db.R[y.ri]; return ry.y - rx.y || ry.r - rx.r });
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const seasonRow = s => {
+    const pos = s.st ? s.st[1] : null, ex = pos && ['DSQ', 'EX'].includes(pos);
+    return `<a class="row" href="#season-${s.y}"><span class="rk ${pos === '1' ? 'g1' : pos === '2' ? 'g2' : pos === '3' ? 'g3' : ''}" style="font-size:${String(pos || '—').length > 2 ? 12 : 16}px">${esc(pos || '—')}</span><span class="sw" style="background:${tcol(db, s.cons[s.cons.length - 1], s.y)}"></span><span class="rm"><b>${s.y}</b><span>${s.cons.map(ci => cn(ci)).join(', ')} · ${plural(s.a.w, 'win', 'wins')} · ${plural(s.a.p, 'podium', 'podiums')}${ex ? ' · excluded from the championship' : ''}</span></span><span class="rv"><b style="font-size:15px">${s.st ? fp(s.st[2] || 0) : '0'}</b><span>pts</span></span></a>`;
+  };
+  const DL = {
+    wins: { t: n => plural(n, 'win', 'wins'), sub: `Grand Prix wins · ${pc(a.winRate)} of starts` },
+    podiums: { t: n => plural(n, 'podium', 'podiums'), sub: 'Top-three Grand Prix finishes' },
+    poles: { t: n => plural(n, 'pole position', 'pole positions'), sub: 'Fastest in qualifying · race result on the left' },
+    fl: { t: n => plural(n, 'fastest lap', 'fastest laps'), sub: 'Fastest lap of the race' },
+    quali: { t: n => `Qualifying · ${plural(n, 'session', 'sessions')}`, sub: `Average ${f2(a.avgQ)} · qualifying position on the right`, rv: o => ({ b: o.q, s: 'qual.' }) },
+    grid: { t: n => `Starting grid · ${plural(n, 'start', 'starts')}`, sub: `Average ${f2(a.avgG)} · grid slot on the right`, rv: o => ({ b: o.grid, s: 'grid' }) },
+    finish: { t: n => `Classified finishes · ${n}`, sub: `Average ${f2(a.avgF)} · every race with a classified result` },
+    dnf: { t: n => plural(n, 'retirement', 'retirements'), sub: `${pc(a.dnfRate)} of starts · laps completed on the right`, rv: o => ({ b: o.laps ?? 0, s: 'laps' }) },
+  };
+  const openList = k => {
+    let title, body;
+    const ss = seasons.slice().reverse();
+    if (k === 'points') {
+      title = `${fp(champPts)} championship points`;
+      body = `<p class="lsub">${esc(d.n)} · by season, latest first${sa.pts ? ` · includes ${fp(sa.pts)} from sprints` : ''}</p><div class="rows">${ss.map(seasonRow).join('')}</div>`;
+    } else if (k === 'titles') {
+      const won = ss.filter(s => s.st && s.st[1] === '1'), best = ss.filter(s => s.st && /^\d+$/.test(s.st[1]) && +s.st[1] === bestPos);
+      title = won.length ? plural(won.length, 'Drivers’ title', 'Drivers’ titles') : 'No titles';
+      body = won.length ? `<p class="lsub">${esc(d.n)} · World Championships, latest first</p><div class="rows">${won.map(seasonRow).join('')}</div>`
+        : `<p class="lsub">${esc(d.n)} did not win the Drivers’ Championship in 2000–2026.${best.length ? ` Best finish: ${ord(bestPos)}.` : ''}</p>${best.length ? `<div class="rows">${best.map(seasonRow).join('')}</div>` : ''}`;
+    } else {
+      const cfg = DL[k]; if (!cfg) return;
+      const list = latest(rows.filter(DRIVER_LISTS[k]));
+      title = cfg.t(list.length);
+      body = `<p class="lsub">${esc(d.n)} · ${cfg.sub} · latest first</p>${list.length ? `<div class="rows">${list.map(o => raceRowHTML(o, cfg.rv && cfg.rv(o))).join('')}</div>` : emptyState('None in 2000–2026.')}`;
+    }
+    sheet(esc(title), body);
+  };
+  v.addEventListener('click', e => { const t = e.target.closest('[data-list]'); if (t) openList(t.dataset.list) });
   v.addEventListener('click', e => { const x = e.target.closest('[data-cmp]'); if (x) { ui.cmp = { a: +x.dataset.cmp, b: x.dataset.cmp2 != null ? +x.dataset.cmp2 : (ui.cmp && ui.cmp.b !== +x.dataset.cmp ? ui.cmp.b : null), scope: x.dataset.y ? 'season' : 'career', y: x.dataset.y ? +x.dataset.y : null } } const ex = e.target.closest('[data-exp]'); if (ex) ui.exp = { di: +ex.dataset.exp, by: 'season', type: 'gp' } });
   return d.n;
 }, 'drivers');
