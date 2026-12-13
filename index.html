@@ -245,6 +245,65 @@ td{padding:9px 10px;border-bottom:1px solid var(--sep);color:var(--t2);font-vari
 .tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 12px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .tile svg{width:22px;height:22px;color:var(--red)}
 .tile b{font-size:14px;color:var(--t1);font-weight:600;line-height:1.2}
+/* ---------- Home: quiet luxury ---------- */
+:root{--serif:ui-serif,"New York","Iowan Old Style",Charter,"Palatino",Georgia,serif;--champ:#CBB089;--hair:rgba(255,255,255,.07)}
+.home .hero{margin:0;border:0;border-radius:0;min-height:0;display:block;padding:4px 0 36px;background:radial-gradient(75% 42% at 70% 20%,rgba(203,176,137,.11),transparent 72%),linear-gradient(180deg,#0B0D12,#080A0E);border-bottom:1px solid var(--hair)}
+.home .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.home .hart{position:relative;height:236px;margin:0 20px}
+.home .hero svg.trk{position:absolute;top:10px;right:0;bottom:6px;left:auto;height:auto;width:62%;max-width:none;opacity:1}
+.home .wm{position:absolute;left:-4px;bottom:-6px;font:400 112px/1 var(--serif);letter-spacing:-.04em;color:rgba(255,255,255,.035);font-variant-numeric:lining-nums}
+.home .hero .hc{padding:12px 20px 0;background:none}
+.home .kick{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 10.5px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}
+.home .kick i{width:28px;height:1px;border-radius:0;background:var(--champ)}
+.home .hero h1{max-width:none;font:400 min(42px,10.6vw)/1.06 var(--serif);letter-spacing:-.02em}
+.home .hero h1 span{display:block;white-space:nowrap}
+.home .hero h1 span+span{font-style:italic;color:#E8E1D3}
+.home .hero p{margin:16px 0 0;max-width:31ch;font-size:15px;line-height:1.55;color:var(--t3)}
+.home .fin{margin-top:22px;padding-top:14px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--t4);letter-spacing:.01em}
+.home .hc>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.home .hc>:nth-child(2){animation-delay:.08s}.home .hc>:nth-child(3){animation-delay:.16s}.home .hc>:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.home .ey,.home .lbl{font:600 10px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--t4)}
+.home .yrs{gap:8px;scroll-padding-inline:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 40px),transparent)}
+.home .yrs a{width:auto;height:44px;padding:0 16px;border-radius:999px;flex-direction:row;gap:9px;background:rgba(255,255,255,.025);border:1px solid var(--hair);font:400 17px/1 var(--serif);color:var(--t1);transition:background .2s}
+.home .yrs a:active{background:rgba(255,255,255,.07)}
+.home .yrs a i{order:-1;width:6px;height:6px;margin:0;border-radius:50%}
+.home .sec{margin-top:52px}
+.home .sh{margin-bottom:18px}
+.home .sh h2{font:400 27px/1.1 var(--serif);letter-spacing:-.015em}
+.home .sh p{margin-top:6px;font-size:12.5px;color:var(--t4)}
+.home .sh a{font:600 10px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--champ)}
+.home .champ{gap:10px}
+.home .cc{border:0;border-radius:18px;padding:18px 16px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 20%,#10141A) 0%,#0D1015 62%);box-shadow:inset 0 0 0 1px var(--hair)}
+.home .cc::before{display:none}
+.home .cc{min-height:252px!important}
+.home .cc .lbl{color:var(--champ);font-size:9.5px;max-width:12.5em}
+.home .cc b{margin-top:6px;font:400 21px/1.15 var(--serif);letter-spacing:-.01em}
+.home .cc .big{margin-top:10px;font:400 40px/1 var(--serif);letter-spacing:-.02em}
+.home .cc .sup{margin-top:6px;min-height:2.9em;font-size:12px;line-height:1.45;color:var(--t3)}
+.home .st{background:none;border:0;border-radius:0;border-top:1px solid var(--hair);padding:16px 2px 14px}
+.home .st b{font:400 var(--stf,34px)/1.05 var(--serif);letter-spacing:-.02em}
+.home .st span{display:block;margin-top:8px;font:600 9.5px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--t4)}
+.home .st small{margin-top:6px;font-size:12px;color:var(--t3)}
+.home .stats{column-gap:20px;row-gap:0}
+.home .rows,.home .card,.home .card2{background:rgba(255,255,255,.018);border:0;box-shadow:inset 0 0 0 1px var(--hair)}
+.home .row{border-top-color:var(--hair)}
+.home .row.lb{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 9%,transparent),transparent 55%)}
+.home .row.lb::before{width:2px}
+.home .row.lb .lb-p{font:400 19px/1 var(--serif);color:var(--t2)}
+.home .lb-v b{font:400 21px/1.1 var(--serif)}
+.home .lb-m>b{font-weight:600}
+.home .fd{border:0;background:linear-gradient(180deg,#12161D,#0D1015);box-shadow:inset 0 0 0 1px var(--hair)}
+.home .fd .fb{padding:14px 16px 16px}
+.home .fd .fb b{font:400 20px/1.15 var(--serif)}
+.home .fd .fb .num{margin-top:6px;font-size:12px;color:var(--t4)}
+.home .hbar .tr{height:4px;border-radius:2px;background:rgba(255,255,255,.05)}
+.home .hbar .tr i{border-radius:2px}
+.home .hbar b{font:400 15px/1 var(--serif)}
+.home .tiles{gap:10px}
+.home .tile{background:rgba(255,255,255,.018);border:0;box-shadow:inset 0 0 0 1px var(--hair);border-radius:16px}
+.home .tile svg{color:var(--champ)}
+.home .tile b{font-weight:500}
 .ph{position:relative;margin:8px 12px 0;border-radius:22px;overflow:hidden;border:1px solid var(--bd);background:var(--bg2)}
 .ph .pbg{position:absolute;inset:0}
 .ph .pc{position:relative;padding:20px}
@@ -609,7 +668,7 @@ const gpName = r => esc(db.G[r.gp].full);
 const circ = r => db.K[db.kIx.get(r.c)];
 // One leaderboard row: big position (or year) | name and team | points, with the team colour as an edge and soft tint,
 // only the stats that are not zero as small chips, and a thin bar showing points against the best in the list.
-const SR = o => { const c = [[o.a.w, 'win'], [o.a.p, 'podium'], [o.a.pl, 'pole']].concat(o.fl ? [[o.a.fl, 'fast lap']] : []).filter(x => x[0]); const pct = o.max > 0 ? Math.max(0, Math.min(100, (+o.pv || 0) / o.max * 100)) : 0; return `<a class="row lb${o.yr ? ' yr' : ''}${o.top ? ' top' : ''}" href="${o.href}" style="--tc:${o.col}"><span class="lb-p${o.g ? ' ' + o.g : ''}">${o.lead}</span><span class="lb-m"><b>${o.title}</b>${o.sub ? `<em>${o.sub}</em>` : ''}</span><span class="lb-v"><b>${o.pts}</b><i>${o.unit}</i></span>${c.length ? `<span class="lb-s">${c.map(x => `<span><b>${x[0]}</b>${x[1]}${x[0] === 1 ? '' : 's'}</span>`).join('')}</span>` : ''}<span class="lb-bar"><i style="width:${pct.toFixed(1)}%"></i></span></a>` };
+const SR = o => { const c = [[o.a.w, 'win'], [o.a.p, 'podium'], [o.a.pl, 'pole']].concat(o.fl ? [[o.a.fl, 'fast lap']] : []).filter(x => x[0]); const pct = o.max > 0 ? Math.max(0, Math.min(100, (+o.pv || 0) / o.max * 100)) : 0; return `<a class="row lb${o.yr ? ' yr' : ''}${o.top ? ' top' : ''}" href="${o.href}" style="--tc:${o.col}"><span class="lb-p${o.g ? ' ' + o.g : ''}">${o.lead}</span><span class="lb-m"><b>${o.title}</b>${o.sub ? `<em>${o.sub}</em>` : ''}</span><span class="lb-v"><b>${o.pts}</b><i>${o.unit}</i></span>${c.length ? `<span class="lb-s">${c.map(x => `<span><b>${x[0]}</b>${x[1]}${x[0] === 1 ? '' : 's'}</span>`).join('')}</span>` : ''}${o.nobar ? '' : `<span class="lb-bar"><i style="width:${pct.toFixed(1)}%"></i></span>`}</a>` };
 // Grand Prix names for the season calendar tiles, shortened where the usual form would not fit a small tile.
 const GSHORT = { 'barcelona-catalunya': 'Barcelona GP', '70th-anniversary': '70th Anniv. GP' };
 const gShort = r => GSHORT[r.gp] || db.G[r.gp].short || db.G[r.gp].n;
@@ -751,16 +810,18 @@ route(/^home$/, v => {
   // featured drivers: top 6 by archive wins
   const feat = top(x => x.a.w * 1000 + x.a.p, 6);
   v.innerHTML = `
+  <div class="home">
   <section class="hero" aria-label="Latest season">
-    ${trackSVG(k, { cls: 'trk', anim: true, glow: '#E10600', sw: 16 })}
+    <div class="hart"><span class="wm" aria-hidden="true">${last.y}</span>${trackSVG(k, { cls: 'trk', anim: true, glow: '#CBB089', stroke: '#D9C29A', base: 'rgba(255,255,255,.05)', sw: 9 })}</div>
     <div class="hc">
-      <div class="kick"><i></i>${last.y} season complete · ${esc(db.G[lr.gp].full)} was the finale</div>
-      <h1>27 seasons. Every Grand Prix.</h1>
+      <div class="kick"><i></i>${last.y} season complete</div>
+      <h1><span>27 seasons.</span><span>Every Grand Prix.</span></h1>
       <p>Every result, standing and record from 2000 to 2026, sourced and checked.</p>
+      <div class="fin">${esc(db.G[lr.gp].full)} was the finale</div>
     </div>
   </section>
-  <div class="pad" style="margin-top:20px">
-    <div class="lbl" style="margin-bottom:8px">Jump to a season</div>
+  <div class="pad" style="margin-top:32px">
+    <div class="lbl ey" style="margin-bottom:14px">Jump to a season</div>
     <div class="yrs" id="yrs">${db.S.slice().reverse().map(s => { const c = s.cs.find(x => x[1] === '1'); return `<a href="#season-${s.y}" aria-label="${s.y} season">${s.y}<i style="background:${tcol(db, c[0], s.y)}"></i></a>` }).join('')}</div>
   </div>
   <section class="pad sec">
@@ -775,7 +836,7 @@ route(/^home$/, v => {
   </section>
   <section class="pad sec">
     ${sh('Champions roll', 'Drivers’ and Constructors’ titles, 2000–2026', '<a href="#seasons">All seasons</a>')}
-    <div class="rows">${db.S.slice().reverse().map(s => { const d = s.ds.find(x => x[1] === '1'), c = s.cs.find(x => x[1] === '1'); return `<a class="row" href="#season-${s.y}"><span class="rk num" style="width:44px;font-size:15px;color:var(--t1)">${s.y}</span><span class="sw" style="background:${tcol(db, c[0], s.y)}"></span><span class="rm"><b>${dn(d[0])}</b><span>${cn(c[0])} · ${s.n} races</span></span><span class="rv"><b>${fp(d[2])}</b><span>pts</span></span></a>` }).join('')}</div>
+    <div class="rows">${db.S.slice().reverse().map(s => { const d = s.ds.find(x => x[1] === '1'), c = s.cs.find(x => x[1] === '1'); return SR({ href: `#season-${s.y}`, yr: 1, lead: s.y, col: tcol(db, c[0], s.y), title: dn(d[0]), sub: `${cn(c[0])} · ${s.n} races`, a: {}, pts: fp(d[2]), unit: 'pts', nobar: 1 }) }).join('')}</div>
   </section>
   <section class="pad sec">
     ${sh('Featured drivers', 'Most Grand Prix wins in the archive', '<a href="#drivers">All drivers</a>')}
@@ -813,6 +874,7 @@ route(/^home$/, v => {
     ${sh('Explore')}
     <div class="tiles">${[['#seasons', 'Seasons', 'M4 6h16v14H4zM4 10h16'], ['#races', 'Grands Prix', 'M6 21V4h12l-2.5 4L18 12H6'], ['#drivers', 'Drivers', 'M5 13a7 7 0 0114 0v3H5z'], ['#constructors', 'Constructors', 'M3 15h18l-2-5H5zM7 15v3M17 15v3'], ['#circuits', 'Circuits', 'M5 18c0-6 4-12 9-12s5 5 2 7-1 5 3 5'], ['#compare', 'Head-to-head', 'M8 5v14M16 5v14M4 9h8M12 15h8'], ['#compare-teams', 'Team compare', 'M4 20V10M10 20V4M16 20v-8M22 20H2'], ['#explorer', 'Stats explorer', 'M4 6h16M7 12h10M10 18h4'], ['#search', 'Search', 'M11 4.5a6.5 6.5 0 110 13 6.5 6.5 0 010-13zM20 20l-4-4']].map(t => `<a class="tile" href="${t[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${t[2]}"/></svg><b>${t[1]}</b></a>`).join('')}</div>
   </section>
+  </div>
   ${foot()}`;
   return '';
 }, 'home');
