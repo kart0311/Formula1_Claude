@@ -587,9 +587,9 @@ const co3 = id => id && db.ctry[id] ? db.ctry[id][1] : '';
 const cname = id => id && db.ctry[id] ? db.ctry[id][0] : '—';
 const gpName = r => esc(db.G[r.gp].full);
 const circ = r => db.K[db.kIx.get(r.c)];
-// Short circuit names for the season calendar tiles; the familiar short form where the official name is long.
-const KSHORT = { interlagos: 'Interlagos', imola: 'Imola', montreal: 'Montreal', hockenheimring: 'Hockenheim', 'spa-francorchamps': 'Spa', 'mexico-city': 'Mexico City' };
-const kShort = k => k ? (KSHORT[k.id] || k.n) : '';
+// Grand Prix names for the season calendar tiles, shortened where the usual form would not fit a small tile.
+const GSHORT = { 'barcelona-catalunya': 'Barcelona GP', '70th-anniversary': '70th Anniv. GP' };
+const gShort = r => GSHORT[r.gp] || db.G[r.gp].short || db.G[r.gp].n;
 const dlink = di => db.part[di] ? `<a href="#driver-${db.D[di].id}">${dn(di)}</a>` : dn(di);
 const tchip = (ci, y) => `<span class="chip"><i style="background:${tcol(db, ci, y)}"></i>${cn(ci)}</span>`;
 function sh(title, sub, link) { return `<div class="sh"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${link || ''}</div>` }
@@ -876,7 +876,7 @@ route(/^season-(\d{4})$/, (v, ys) => {
   <section class="ph"><div class="pbg" style="background:radial-gradient(120% 90% at 100% 0%,${cc}44,transparent 60%),linear-gradient(180deg,#121823,#0b0e14)"></div>
    <div class="pc"><div class="carw" style="position:absolute;right:8px;top:12px;width:57%">${carArt(cc, y)}</div><h1 class="num" style="font-size:52px;margin-top:10px">${y}</h1><div class="eyb" style="margin:16px 0 0">${s.n} rounds · ${dr.length} drivers · ${crs.length} constructors</div>
     <div class="sub"><b style="color:var(--t1)">${dn(d[0])}</b> champion with ${fp(d[2])} pts · <b style="color:var(--t1)">${cn(c[0])}</b> take the Constructors' title</div>
-    <div class="mosaic" aria-label="Calendar">${s.races.map(r => { const w = db.winner[r.i]; return `<a href="#race-${r.id}" aria-label="Round ${r.r}, ${esc(db.G[r.gp].full)}, ${esc((circ(r) || {}).n || '')}">${trackSVG(circ(r), { stroke: w ? tcol(db, w.ci, y) : '#566171', base: '#1B222D', sw: 34 })}<b>${esc(kShort(circ(r)))}</b><span>R${r.r}${w ? ' · ' + esc(db.D[w.di].ab || '') : ''}</span></a>` }).join('')}</div>
+    <div class="mosaic" aria-label="Calendar">${s.races.map(r => { const w = db.winner[r.i]; return `<a href="#race-${r.id}" aria-label="Round ${r.r}, ${esc(db.G[r.gp].full)}, ${esc((circ(r) || {}).n || '')}">${trackSVG(circ(r), { stroke: w ? tcol(db, w.ci, y) : '#566171', base: '#1B222D', sw: 34 })}<b>${esc(gShort(r))}</b><span>R${r.r}${w ? ' · ' + esc(db.D[w.di].ab || '') : ''}</span></a>` }).join('')}</div>
    </div></section>
   <div class="tabs"><div class="seg" role="tablist">${[['overview', 'Overview'], ['drivers', 'Drivers'], ['teams', 'Constructors'], ['calendar', 'Calendar'], ['stats', 'Statistics']].map(t => `<button role="tab" data-t="${t[0]}" aria-selected="${tab === t[0]}">${t[1]}</button>`).join('')}</div></div>
   <div id="sbody"></div>
